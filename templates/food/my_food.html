@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block title %}My Listings{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container d-flex align-items-center justify-content-between flex-wrap gap-2">
+    <h1 class="mb-0"><i class="bi bi-box-seam me-2"></i>My Listings</h1>
+    <a href="{% url 'add_food' %}" class="btn btn-success btn-sm">
+      <i class="bi bi-plus me-1"></i>Add New
+    </a>
+  </div>
+</div>
+
+<div class="container pb-5">
+
+  {% if foods %}
+  <div class="card">
+    <ul class="list-group list-group-flush">
+      {% for food in foods %}
+      <li class="list-group-item py-3">
+        <div class="d-flex align-items-start justify-content-between gap-3 flex-wrap">
+
+          <div class="d-flex align-items-start gap-3">
+            <div class="food-emoji" style="font-size:2rem; line-height:1; flex-shrink:0;">
+              {% if food.food_type == 'veg' %}🥦{% else %}🍗{% endif %}
+            </div>
+            <div>
+              <div class="fw-semibold">{{ food.food_name }}</div>
+              <div class="text-muted small">
+                {{ food.quantity }} serving{{ food.quantity|pluralize }}
+                &bull; {{ food.get_food_type_display }}
+                &bull; Listed {{ food.created_at|date:"M d, Y" }}
+              </div>
+              {% if food.description %}
+              <div class="text-muted small mt-1">{{ food.description|truncatewords:12 }}</div>
+              {% endif %}
+              <div class="text-muted small mt-1">
+                <i class="bi bi-geo-alt"></i> {{ food.pickup_location|truncatewords:8 }}
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+            {% if food.status == 'available' %}
+              <span class="status-badge badge-available">Available</span>
+            {% elif food.status == 'requested' %}
+              <span class="status-badge badge-requested">Requested</span>
+            {% else %}
+              <span class="status-badge badge-donated">Donated</span>
+            {% endif %}
+
+            <a href="{% url 'food_detail' food.id %}" class="btn btn-sm btn-outline-secondary">
+              <i class="bi bi-eye"></i>
+            </a>
+
+            {% if food.status == 'available' %}
+            <form method="post" action="{% url 'delete_food' food.id %}"
+                  onsubmit="return confirm('Remove this listing?');">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-sm btn-outline-danger">
+                <i class="bi bi-trash"></i>
+              </button>
+            </form>
+            {% endif %}
+          </div>
+
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  {% else %}
+  <div class="card p-5 text-center">
+    <i class="bi bi-box text-muted" style="font-size:3rem; opacity:.4;"></i>
+    <h5 class="mt-3">No listings yet</h5>
+    <p class="text-muted mb-4">You haven't posted any food yet. When you do, they'll appear here.</p>
+    <a href="{% url 'add_food' %}" class="btn btn-primary mx-auto" style="width:fit-content;">
+      <i class="bi bi-plus me-1"></i>Add Your First Listing
+    </a>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block title %}NGO Requests{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <h1><i class="bi bi-inbox me-2"></i>Food Requests</h1>
+    <p class="mb-0 text-white-50 small">NGOs requesting your food listings</p>
+  </div>
+</div>
+
+<div class="container pb-5">
+
+  {% if requests %}
+  <div class="row g-4">
+    {% for req in requests %}
+    <div class="col-md-6">
+      <div class="card h-100 p-4 request-row status-{{ req.status }}">
+
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div>
+            <h6 class="fw-bold mb-1">{{ req.food.food_name }}</h6>
+            <span class="text-muted small">{{ req.food.quantity }} serving{{ req.food.quantity|pluralize }}</span>
+          </div>
+          <span class="status-badge
+            {% if req.status == 'pending' %}badge-pending
+            {% elif req.status == 'accepted' %}badge-accepted
+            {% else %}badge-rejected{% endif %}">
+            {{ req.get_status_display }}
+          </span>
+        </div>
+
+        <div class="small mb-3">
+          <div class="mb-1">
+            <i class="bi bi-building me-2 text-muted"></i>
+            <strong>{{ req.ngo.organization_name|default:req.ngo.username }}</strong>
+          </div>
+          <div class="mb-1">
+            <i class="bi bi-telephone me-2 text-muted"></i>{{ req.ngo.phone|default:"—" }}
+          </div>
+          <div class="mb-1">
+            <i class="bi bi-geo-alt me-2 text-muted"></i>{{ req.ngo.address|truncatewords:8 }}
+          </div>
+          <div>
+            <i class="bi bi-clock me-2 text-muted"></i>Requested {{ req.requested_at|date:"M d, Y, g:i A" }}
+          </div>
+        </div>
+
+        {% if req.note %}
+        <div class="p-2 rounded mb-3" style="background:#f0fdf4; border-left:3px solid #16a34a;">
+          <small class="text-muted d-block mb-1"><i class="bi bi-chat-quote me-1"></i>Pickup note</small>
+          <small>{{ req.note }}</small>
+        </div>
+        {% endif %}
+
+        {% if req.status == 'pending' %}
+        <div class="d-flex gap-2 mt-auto">
+          <a href="{% url 'update_request' req.id 'accept' %}"
+             class="btn btn-success btn-sm flex-grow-1"
+             onclick="return confirm('Accept this request? The food will be marked as donated.');">
+            <i class="bi bi-check-lg me-1"></i>Accept
+          </a>
+          <a href="{% url 'update_request' req.id 'reject' %}"
+             class="btn btn-outline-danger btn-sm flex-grow-1"
+             onclick="return confirm('Reject this request?');">
+            <i class="bi bi-x-lg me-1"></i>Reject
+          </a>
+        </div>
+        {% else %}
+        <div class="mt-auto pt-2 border-top">
+          <small class="text-muted">
+            {% if req.status == 'accepted' %}
+              <i class="bi bi-check-circle text-success me-1"></i>Accepted — food is on its way to the NGO.
+            {% else %}
+              <i class="bi bi-x-circle text-danger me-1"></i>Rejected — food listing is available again.
+            {% endif %}
+          </small>
+        </div>
+        {% endif %}
+
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% else %}
+  <div class="card p-5 text-center">
+    <i class="bi bi-inbox text-muted" style="font-size:3rem; opacity:.4;"></i>
+    <h5 class="mt-3">No requests yet</h5>
+    <p class="text-muted mb-0">When NGOs request your food, those requests will show up here.</p>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

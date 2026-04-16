@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-sm-10 col-md-6 col-lg-4">
+
+      <div class="text-center mb-4">
+        <span style="font-size:2.5rem;">🌱</span>
+        <h2 class="fw-bold mt-2 mb-1">Welcome back</h2>
+        <p class="text-muted small">Sign in to your FeedForward account</p>
+      </div>
+
+      <div class="card shadow-sm p-4">
+        <form method="post" novalidate>
+          {% csrf_token %}
+
+          <div class="mb-3">
+            <label class="form-label" for="username">Username</label>
+            <div class="input-group">
+              <span class="input-group-text bg-white">
+                <i class="bi bi-person text-muted"></i>
+              </span>
+              <input type="text" id="username" name="username" class="form-control border-start-0"
+                     placeholder="Your username" autocomplete="username" required>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label" for="password">Password</label>
+            <div class="input-group">
+              <span class="input-group-text bg-white">
+                <i class="bi bi-lock text-muted"></i>
+              </span>
+              <input type="password" id="password" name="password" class="form-control border-start-0"
+                     placeholder="Your password" autocomplete="current-password" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Login
+          </button>
+        </form>
+      </div>
+
+      <p class="text-center mt-3 text-muted small">
+        Don't have an account?
+        <a href="{% url 'register' %}" class="fw-semibold text-decoration-none">Create one</a>
+      </p>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

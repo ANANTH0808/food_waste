@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block title %}Add Food Listing{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <h1><i class="bi bi-plus-circle me-2"></i>Add Food Listing</h1>
+    <p class="mb-0 text-white-50 small">Fill in the details so NGOs can find and request your food</p>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <div class="card p-4 p-md-5">
+        <form method="post" novalidate>
+          {% csrf_token %}
+
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.food_name.id_for_label }}">Food Name <span class="text-danger">*</span></label>
+            {{ form.food_name }}
+            {% if form.food_name.errors %}
+              <div class="text-danger small mt-1">{{ form.food_name.errors.0 }}</div>
+            {% endif %}
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.description.id_for_label }}">Additional Notes</label>
+            {{ form.description }}
+            <div class="form-text">Allergens, packaging, serving suggestions, etc.</div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-sm-6">
+              <label class="form-label" for="{{ form.quantity.id_for_label }}">Quantity (servings) <span class="text-danger">*</span></label>
+              {{ form.quantity }}
+              {% if form.quantity.errors %}
+                <div class="text-danger small mt-1">{{ form.quantity.errors.0 }}</div>
+              {% endif %}
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label" for="{{ form.food_type.id_for_label }}">Food Type <span class="text-danger">*</span></label>
+              {{ form.food_type }}
+              {% if form.food_type.errors %}
+                <div class="text-danger small mt-1">{{ form.food_type.errors.0 }}</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-sm-6">
+              <label class="form-label" for="{{ form.prepared_time.id_for_label }}">Prepared At <span class="text-danger">*</span></label>
+              {{ form.prepared_time }}
+              {% if form.prepared_time.errors %}
+                <div class="text-danger small mt-1">{{ form.prepared_time.errors.0 }}</div>
+              {% endif %}
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label" for="{{ form.expiry_time.id_for_label }}">Best Before <span class="text-danger">*</span></label>
+              {{ form.expiry_time }}
+              {% if form.expiry_time.errors %}
+                <div class="text-danger small mt-1">{{ form.expiry_time.errors.0 }}</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label" for="{{ form.pickup_location.id_for_label }}">Pickup Address <span class="text-danger">*</span></label>
+            {{ form.pickup_location }}
+            {% if form.pickup_location.errors %}
+              <div class="text-danger small mt-1">{{ form.pickup_location.errors.0 }}</div>
+            {% endif %}
+          </div>
+
+          <div class="d-flex gap-3">
+            <button type="submit" class="btn btn-primary px-5 fw-semibold">
+              <i class="bi bi-check-lg me-1"></i>Submit Listing
+            </button>
+            <a href="{% url 'my_food' %}" class="btn btn-outline-secondary">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

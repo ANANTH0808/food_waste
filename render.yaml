@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: feedforward
+    runtime: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn foodwaste.wsgi:application"
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: "feedforward.onrender.com"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: feedforward-db
+          property: connectionString
+      - key: PYTHON_VERSION
+        value: "3.11.0"
+
+databases:
+  - name: feedforward-db
+    databaseName: feedforward
+    user: feedforward_user

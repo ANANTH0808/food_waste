@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% block title %}NGO Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div class="container d-flex align-items-center justify-content-between flex-wrap gap-2">
+    <div>
+      <h1 class="mb-1"><i class="bi bi-speedometer2 me-2"></i>NGO Dashboard</h1>
+      <p class="mb-0 text-white-50 small">
+        Welcome, <strong>{{ user.organization_name|default:user.username }}</strong>
+      </p>
+    </div>
+    <a href="{% url 'available_food' %}" class="btn btn-success">
+      <i class="bi bi-search me-1"></i>Browse Food
+    </a>
+  </div>
+</div>
+
+<div class="container pb-5">
+
+  <!-- Stats -->
+  <div class="row g-3 mb-5">
+    <div class="col-6 col-md-3">
+      <div class="card stat-card h-100 p-3">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="stat-number text-success">{{ stats.available_now }}</div>
+            <div class="stat-label">Available Now</div>
+          </div>
+          <i class="bi bi-basket stat-icon text-success"></i>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card stat-card h-100 p-3" style="border-left-color:#6366f1!important;">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="stat-number" style="color:#6366f1;">{{ stats.my_total }}</div>
+            <div class="stat-label">My Requests</div>
+          </div>
+          <i class="bi bi-send stat-icon" style="color:#6366f1;"></i>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card stat-card h-100 p-3" style="border-left-color:#f59e0b!important;">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="stat-number" style="color:#f59e0b;">{{ stats.pending }}</div>
+            <div class="stat-label">Pending</div>
+          </div>
+          <i class="bi bi-hourglass stat-icon" style="color:#f59e0b;"></i>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card stat-card h-100 p-3" style="border-left-color:#16a34a!important;">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="stat-number text-success">{{ stats.accepted }}</div>
+            <div class="stat-label">Accepted</div>
+          </div>
+          <i class="bi bi-check2-circle stat-icon text-success"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Links -->
+  <h5 class="fw-semibold mb-3">Quick Actions</h5>
+  <div class="row g-3 mb-5">
+    <div class="col-sm-6">
+      <a href="{% url 'available_food' %}" class="card text-decoration-none text-center p-4 h-100">
+        <i class="bi bi-search text-success" style="font-size:2rem;"></i>
+        <div class="fw-semibold mt-2">Browse Available Food</div>
+        <small class="text-muted">Search and request surplus food</small>
+      </a>
+    </div>
+    <div class="col-sm-6">
+      <a href="{% url 'my_requests' %}" class="card text-decoration-none text-center p-4 h-100">
+        <i class="bi bi-clock-history text-primary" style="font-size:2rem;"></i>
+        <div class="fw-semibold mt-2">My Request History</div>
+        <small class="text-muted">Track all your requests</small>
+      </a>
+    </div>
+  </div>
+
+  <!-- Recent Requests -->
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h5 class="fw-semibold mb-0">Recent Requests</h5>
+    <a href="{% url 'my_requests' %}" class="btn btn-sm btn-outline-secondary">View all</a>
+  </div>
+
+  {% if recent %}
+  <div class="card">
+    <ul class="list-group list-group-flush">
+      {% for req in recent %}
+      <li class="list-group-item py-3">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <div class="fw-semibold">{{ req.food.food_name }}</div>
+            <small class="text-muted">
+              from <strong>{{ req.food.donor.username }}</strong>
+              &bull; {{ req.requested_at|date:"M d, Y" }}
+            </small>
+          </div>
+          <span class="status-badge
+            {% if req.status == 'pending' %}badge-pending
+            {% elif req.status == 'accepted' %}badge-accepted
+            {% else %}badge-rejected{% endif %}">
+            {{ req.get_status_display }}
+          </span>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% else %}
+  <div class="card p-5 text-center">
+    <i class="bi bi-inbox text-muted" style="font-size:3rem; opacity:.4;"></i>
+    <p class="text-muted mt-3 mb-3">No requests made yet. Start by browsing available food.</p>
+    <a href="{% url 'available_food' %}" class="btn btn-primary mx-auto" style="width:fit-content;">
+      Browse Food
+    </a>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

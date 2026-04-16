@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<!-- ── Hero ─────────────────────────────────────────── -->
+<section class="hero-section">
+  <div class="container position-relative" style="z-index:1;">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 fade-up">
+        <p class="text-success fw-semibold mb-2" style="font-size:.9rem; letter-spacing:.5px; text-transform:uppercase;">
+          Fighting Food Waste
+        </p>
+        <h1 class="hero-title mb-4">
+          Share surplus food.<br>
+          <span class="highlight">Feed someone today.</span>
+        </h1>
+        <p class="hero-sub mb-5">
+          FeedForward bridges the gap between food donors and NGOs —
+          making it simple to list, discover, and collect surplus food
+          before it goes to waste.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="{% url 'register' %}" class="btn btn-success btn-lg px-4">
+            <i class="bi bi-person-plus me-2"></i>Join as Donor or NGO
+          </a>
+          <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg px-4">
+            Log In
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-6 d-none d-lg-flex justify-content-center">
+        <div class="text-center" style="font-size: 10rem; line-height: 1; filter: drop-shadow(0 8px 20px rgba(0,0,0,.3));">
+          🥘
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Stats Strip ───────────────────────────────────── -->
+<section class="py-5 bg-white border-bottom">
+  <div class="container">
+    <div class="row text-center g-4">
+      <div class="col-4">
+        <div class="stat-number text-success">{{ stats.meals_shared }}</div>
+        <div class="stat-label">Meals Shared</div>
+      </div>
+      <div class="col-4">
+        <div class="stat-number text-success">{{ stats.donors }}</div>
+        <div class="stat-label">Active Donors</div>
+      </div>
+      <div class="col-4">
+        <div class="stat-number text-success">{{ stats.ngos }}</div>
+        <div class="stat-label">Partner NGOs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── How It Works ──────────────────────────────────── -->
+<section class="py-6" style="padding: 5rem 0;">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold fs-2">How FeedForward works</h2>
+      <p class="text-muted mt-2">Three simple steps to make a difference</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-4 border-0 bg-white">
+          <div class="step-icon mb-3">
+            <i class="bi bi-person-plus"></i>
+          </div>
+          <span class="badge bg-success bg-opacity-10 text-success mb-3" style="width:fit-content; margin:0 auto;">Step 1</span>
+          <h5 class="fw-semibold">Create an account</h5>
+          <p class="text-muted small mb-0">Register as a food donor or an NGO representative in under a minute.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-4 border-0 bg-white">
+          <div class="step-icon mb-3">
+            <i class="bi bi-clipboard2-plus"></i>
+          </div>
+          <span class="badge bg-success bg-opacity-10 text-success mb-3" style="width:fit-content; margin:0 auto;">Step 2</span>
+          <h5 class="fw-semibold">List or browse food</h5>
+          <p class="text-muted small mb-0">Donors list surplus food with details. NGOs browse and request what they need.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-4 border-0 bg-white">
+          <div class="step-icon mb-3">
+            <i class="bi bi-hand-thumbs-up"></i>
+          </div>
+          <span class="badge bg-success bg-opacity-10 text-success mb-3" style="width:fit-content; margin:0 auto;">Step 3</span>
+          <h5 class="fw-semibold">Accept and collect</h5>
+          <p class="text-muted small mb-0">Donors approve requests, NGOs collect the food — everyone wins.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA Banner ────────────────────────────────────── -->
+<section class="py-5" style="background: linear-gradient(135deg, #0f172a, #166534);">
+  <div class="container text-center text-white">
+    <h3 class="fw-bold mb-3">Ready to make an impact?</h3>
+    <p class="text-white-50 mb-4">Whether you have extra food to share or communities to feed — this is the place.</p>
+    <a href="{% url 'register' %}" class="btn btn-success btn-lg px-5">
+      Get Started — It's Free
+    </a>
+  </div>
+</section>
+
+{% endblock %}

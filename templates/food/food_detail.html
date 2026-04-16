@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% block title %}{{ food.food_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-2" style="--bs-breadcrumb-divider-color: rgba(255,255,255,.4);">
+        <li class="breadcrumb-item">
+          {% if user.role == 'donor' %}
+            <a href="{% url 'my_food' %}" class="text-white-50">My Listings</a>
+          {% else %}
+            <a href="{% url 'available_food' %}" class="text-white-50">Available Food</a>
+          {% endif %}
+        </li>
+        <li class="breadcrumb-item active text-white" aria-current="page">{{ food.food_name }}</li>
+      </ol>
+    </nav>
+    <h1>{{ food.food_name }}</h1>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <div class="row g-4">
+
+    <!-- Food details -->
+    <div class="col-md-8">
+      <div class="card p-4">
+        <div class="d-flex align-items-center gap-3 mb-4">
+          <span style="font-size:3.5rem; line-height:1;">
+            {% if food.food_type == 'veg' %}🥦{% else %}🍗{% endif %}
+          </span>
+          <div>
+            <h3 class="fw-bold mb-1">{{ food.food_name }}</h3>
+            <span class="badge {% if food.food_type == 'veg' %}bg-success{% else %}bg-warning text-dark{% endif %}">
+              {{ food.get_food_type_display }}
+            </span>
+            <span class="ms-2 status-badge
+              {% if food.status == 'available' %}badge-available
+              {% elif food.status == 'requested' %}badge-requested
+              {% else %}badge-donated{% endif %}">
+              {{ food.get_status_display }}
+            </span>
+          </div>
+        </div>
+
+        {% if food.description %}
+        <p class="text-muted mb-4">{{ food.description }}</p>
+        {% endif %}
+
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <div class="p-3 rounded" style="background:#f0fdf4;">
+              <div class="small text-muted mb-1"><i class="bi bi-people me-1"></i>Quantity</div>
+              <strong>{{ food.quantity }} serving{{ food.quantity|pluralize }}</strong>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="p-3 rounded" style="background:#f0fdf4;">
+              <div class="small text-muted mb-1"><i class="bi bi-clock me-1"></i>Prepared At</div>
+              <strong>{{ food.prepared_time|date:"M d, Y g:i A" }}</strong>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="p-3 rounded" style="background:#fef3c7;">
+              <div class="small text-muted mb-1"><i class="bi bi-calendar-x me-1"></i>Best Before</div>
+              <strong>{{ food.expiry_time|date:"M d, Y g:i A" }}</strong>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="p-3 rounded" style="background:#f1f5f9;">
+              <div class="small text-muted mb-1"><i class="bi bi-geo-alt me-1"></i>Pickup Location</div>
+              <strong>{{ food.pickup_location }}</strong>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="col-md-4">
+      <div class="card p-4 mb-3">
+        <h6 class="fw-semibold mb-3">Donor Information</h6>
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <div class="user-avatar">{{ food.donor.username|first|upper }}</div>
+          <div>
+            <div class="fw-semibold small">{{ food.donor.username }}</div>
+            <div class="text-muted" style="font-size:.75rem;">Food Donor</div>
+          </div>
+        </div>
+        <hr>
+        <div class="small text-muted">
+          <div class="mb-1"><i class="bi bi-telephone me-2"></i>{{ food.donor.phone }}</div>
+          <div><i class="bi bi-geo-alt me-2"></i>{{ food.donor.address|truncatewords:8 }}</div>
+        </div>
+      </div>
+
+      {% if user.role == 'ngo' and food.status == 'available' %}
+      <div class="card p-4">
+        <h6 class="fw-semibold mb-3">Request this food</h6>
+        <form method="post" action="{% url 'request_food' food.id %}">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label small">Pickup note (optional)</label>
+            <textarea name="note" class="form-control" rows="2"
+                      placeholder="e.g. Will pick up at 6 PM"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">
+            <i class="bi bi-send me-1"></i>Send Request
+          </button>
+        </form>
+      </div>
+      {% endif %}
+
+      {% if user.role == 'donor' and food.donor == user and food.status == 'available' %}
+      <div class="card p-4">
+        <h6 class="fw-semibold mb-3 text-danger">Manage Listing</h6>
+        <form method="post" action="{% url 'delete_food' food.id %}"
+              onsubmit="return confirm('Remove this listing permanently?');">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-outline-danger w-100">
+            <i class="bi bi-trash me-1"></i>Remove Listing
+          </button>
+        </form>
+      </div>
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+{% endblock %}

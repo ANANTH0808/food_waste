@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% block title %}Donor Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div class="container d-flex align-items-center justify-content-between flex-wrap gap-2">
+    <div>
+      <h1 class="mb-1"><i class="bi bi-speedometer2 me-2"></i>Donor Dashboard</h1>
+      <p class="mb-0 text-white-50 small">Welcome back, <strong>{{ user.username }}</strong></p>
+    </div>
+    <a href="{% url 'add_food' %}" class="btn btn-success">
+      <i class="bi bi-plus-circle me-1"></i>Add New Listing
+    </a>
+  </div>
+</div>
+
+<div class="container pb-5">
+
+  <!-- Stats -->
+  <div class="row g-3 mb-5">
+    <div class="col-6 col-md-3">
+      <div class="card stat-card h-100 p-3">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="stat-number">{{ stats.total }}</div>
+            <div class="stat-label">Total Listed</div>
+          </div>
+          <i class="bi bi-collection stat-icon text-success"></i>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card stat-card h-100 p-3" style="border-left-color:#16a34a!important;">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="stat-number text-success">{{ stats.available }}</div>
+            <div class="stat-label">Available</div>
+          </div>
+          <i class="bi bi-check-circle stat-icon text-success"></i>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card stat-card h-100 p-3" style="border-left-color:#f59e0b!important;">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="stat-number" style="color:#f59e0b;">{{ stats.requested }}</div>
+            <div class="stat-label">Requested</div>
+          </div>
+          <i class="bi bi-hourglass-split stat-icon" style="color:#f59e0b;"></i>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card stat-card h-100 p-3" style="border-left-color:#3b82f6!important;">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="stat-number" style="color:#3b82f6;">{{ stats.donated }}</div>
+            <div class="stat-label">Donated</div>
+          </div>
+          <i class="bi bi-heart stat-icon" style="color:#3b82f6;"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <h5 class="fw-semibold mb-3">Quick Actions</h5>
+  <div class="row g-3 mb-5">
+    <div class="col-sm-4">
+      <a href="{% url 'add_food' %}" class="card text-decoration-none text-center p-4 h-100">
+        <i class="bi bi-plus-circle-fill text-success" style="font-size:2rem;"></i>
+        <div class="fw-semibold mt-2">List Food</div>
+        <small class="text-muted">Post surplus food</small>
+      </a>
+    </div>
+    <div class="col-sm-4">
+      <a href="{% url 'my_food' %}" class="card text-decoration-none text-center p-4 h-100">
+        <i class="bi bi-box-seam text-primary" style="font-size:2rem;"></i>
+        <div class="fw-semibold mt-2">My Listings</div>
+        <small class="text-muted">View &amp; manage your posts</small>
+      </a>
+    </div>
+    <div class="col-sm-4">
+      <a href="{% url 'view_requests' %}" class="card text-decoration-none text-center p-4 h-100">
+        <i class="bi bi-inbox text-warning" style="font-size:2rem;"></i>
+        <div class="fw-semibold mt-2">NGO Requests</div>
+        <small class="text-muted">Accept or reject requests</small>
+      </a>
+    </div>
+  </div>
+
+  <!-- Recent Listings -->
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h5 class="fw-semibold mb-0">Recent Listings</h5>
+    <a href="{% url 'my_food' %}" class="btn btn-sm btn-outline-secondary">View all</a>
+  </div>
+
+  {% if recent %}
+  <div class="card">
+    <ul class="list-group list-group-flush">
+      {% for food in recent %}
+      <li class="list-group-item d-flex align-items-center justify-content-between py-3">
+        <div class="d-flex align-items-center gap-3">
+          <span style="font-size:1.5rem;">
+            {% if food.food_type == 'veg' %}🥦{% else %}🍗{% endif %}
+          </span>
+          <div>
+            <div class="fw-semibold">{{ food.food_name }}</div>
+            <small class="text-muted">{{ food.quantity }} serving{{ food.quantity|pluralize }} &bull; {{ food.created_at|date:"M d, Y" }}</small>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          {% if food.status == 'available' %}
+            <span class="status-badge badge-available">Available</span>
+          {% elif food.status == 'requested' %}
+            <span class="status-badge badge-requested">Requested</span>
+          {% else %}
+            <span class="status-badge badge-donated">Donated</span>
+          {% endif %}
+          <a href="{% url 'food_detail' food.id %}" class="btn btn-sm btn-outline-secondary">
+            <i class="bi bi-eye"></i>
+          </a>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% else %}
+  <div class="card p-5 text-center">
+    <i class="bi bi-basket text-muted" style="font-size:3rem; opacity:.4;"></i>
+    <p class="text-muted mt-3 mb-3">No food listed yet. Start by adding your first listing.</p>
+    <a href="{% url 'add_food' %}" class="btn btn-primary mx-auto" style="width:fit-content;">
+      <i class="bi bi-plus me-1"></i>Add Food
+    </a>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}
